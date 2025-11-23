@@ -1,0 +1,148 @@
+
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:#b30000 url('images/forest_bg.png');
+  background-size:260px 260px;
+  color:#fff;
+}
+.hdr{
+  text-align:center;
+  padding:10px;
+  background:#006600cc;
+}
+.lights{
+  height:20px;
+  background:
+   repeating-linear-gradient(90deg,
+    #ff0000 0 10px,#00ff00 10px 20px,#ffff00 20px 30px,#0000ff 30px 40px);
+}
+.cal{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+  padding:10px;
+}
+
+/* Option D: card-style doors with door image and gold badge underneath */
+.door{
+  border:none;
+  background:none;
+  padding:0;
+  cursor:pointer;
+}
+.door-card{
+  background:rgba(255,255,255,0.92);
+  border-radius:16px;
+  padding:10px 10px 12px;
+  box-shadow:0 6px 12px rgba(0,0,0,0.25);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+.door-img{
+  width:100%;
+  border-radius:12px;
+  display:block;
+}
+.door-badge{
+  background:#d4af37;
+  color:#fff;
+  border-radius:999px;
+  padding:4px 12px;
+  font-weight:bold;
+  min-width:32px;
+  text-align:center;
+  box-shadow:0 0 4px rgba(0,0,0,0.4);
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.overlay.hidden{display:none;}
+.card{
+  background:#fff;
+  color:#000;
+  padding:20px;
+  border-radius:10px;
+  max-width:90%;
+  text-align:center;
+  position:relative;
+}
+.close{
+  position:absolute;
+  top:10px;
+  right:10px;
+}
+.card img{
+  max-width:100%;
+  height:auto;
+}
+
+/* Smaller card overrides */
+.door-card{
+  padding:6px 6px 8px !important;
+  max-width:110px !important;
+}
+.door-img{
+  max-width:100% !important;
+}
+.cal{
+  grid-template-columns:repeat(5, 1fr);
+  gap:6px !important;
+  padding:6px !important;
+}
+
+/* Tighter grid spacing */
+.cal{
+  grid-template-columns:repeat(5, 1fr);
+  gap:3px !important;
+  padding:4px !important;
+}
+
+/* Smaller cards on phones */
+@media (max-width:600px){
+  .door-card{
+    max-width:80px !important;
+    padding:4px 4px 6px !important;
+  }
+  .door-img{
+    max-width:100% !important;
+  }
+  .cal{
+    gap:2px !important;
+    padding:2px !important;
+  }
+}
+
+/* 6 column layout */
+.cal{
+  grid-template-columns: repeat(6, 1fr) !important;
+  justify-items: center;
+  gap:3px !important;
+  padding:6px !important;
+}
+
+/* Center last row */
+.cal button.day25{
+  grid-column: 3 / span 2;
+}
+
+/* mobile: still 6 columns but smaller */
+@media (max-width:600px){
+  .cal{
+    grid-template-columns: repeat(6, 1fr) !important;
+    gap:2px !important;
+    padding:2px !important;
+  }
+  .door-card{
+    max-width:70px !important;
+    padding:3px !important;
+  }
+}
